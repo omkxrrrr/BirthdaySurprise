@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { BrowserRouter, Routes, Route, Navigate, useNavigate } from 'react-router-dom'
+import { Analytics } from '@vercel/analytics/react'
 import PasswordGate from './components/PasswordGate'
 import Countdown from './components/Countdown'
 import Viewer from './pages/Viewer'
@@ -68,6 +69,7 @@ export default function App() {
           <Route path="/admin" element={<AdminRoute />} />
         </Routes>
       </div>
+      <Analytics />
     </BrowserRouter>
   )
 }
