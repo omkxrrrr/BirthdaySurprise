@@ -1,0 +1,798 @@
+:root {
+  /* dark, cozy palette — sunflower / gadget-blue / bow-pink accents on a warm near-black */
+  --bg-deep: #15100C;
+  --paper: #211911;
+  --paper-raised: #2A2018;
+  --cream-deep: #33291E;
+
+  --sunflower: #FFC53D;
+  --sunflower-deep: #F5A300;
+  --gadget-blue: #63B8F2;
+  --gadget-blue-deep: #2C86BE;
+  --bow-pink: #FF8FB3;
+  --bow-pink-deep: #FF5C8A;
+  --stem-green: #8BC34A;
+
+  --cocoa: #F5EFE4;       /* main text, now light-on-dark */
+  --cocoa-soft: #C9BBA8;  /* secondary text */
+
+  --font-display: 'Fredoka', system-ui, sans-serif;
+  --font-body: 'Nunito', system-ui, sans-serif;
+  --font-caption: 'Quicksand', system-ui, sans-serif;
+  --font-script: 'Great Vibes', cursive;
+
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --shadow-card: 0 16px 34px rgba(0, 0, 0, 0.55);
+  --border-soft: rgba(255, 255, 255, 0.09);
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--cocoa);
+  background:
+    radial-gradient(circle at 10% 10%, rgba(255, 197, 61, 0.10), transparent 40%),
+    radial-gradient(circle at 90% 90%, rgba(99, 184, 242, 0.10), transparent 45%),
+    var(--bg-deep);
+  min-height: 100vh;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  color: var(--cocoa);
+  margin: 0 0 0.4em 0;
+}
+
+p { line-height: 1.55; }
+
+button, input, textarea {
+  font-family: var(--font-body);
+}
+
+.eyebrow {
+  font-family: var(--font-caption);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  color: var(--gadget-blue);
+}
+
+/* ---------- shared button ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: none;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.btn-primary {
+  background: var(--sunflower);
+  color: #2a1e0a;
+  box-shadow: 0 6px 0 var(--sunflower-deep);
+}
+.btn-primary:hover { box-shadow: 0 4px 0 var(--sunflower-deep); transform: translateY(2px); }
+
+.btn-blue {
+  background: var(--gadget-blue);
+  color: #0a1c26;
+  box-shadow: 0 6px 0 var(--gadget-blue-deep);
+}
+.btn-blue:hover { box-shadow: 0 4px 0 var(--gadget-blue-deep); transform: translateY(2px); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--cocoa-soft);
+  border: 2px solid var(--border-soft);
+}
+
+.btn-danger {
+  background: var(--bow-pink);
+  color: #2a0a14;
+  box-shadow: 0 6px 0 var(--bow-pink-deep);
+}
+
+.btn-sm { padding: 8px 14px; font-size: 0.82rem; }
+
+/* ---------- gate screen ---------- */
+.gate-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+}
+.gate-card {
+  background: var(--paper);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 44px 36px;
+  max-width: 420px;
+  width: 100%;
+  position: relative;
+}
+.gate-card h1 { font-size: 1.6rem; margin-top: 18px; }
+.gate-sub { color: var(--cocoa-soft); font-size: 0.95rem; margin-bottom: 26px; }
+.gate-input {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 999px;
+  border: 2px solid var(--cream-deep);
+  background: var(--paper-raised);
+  color: var(--cocoa);
+  font-size: 1rem;
+  text-align: center;
+  letter-spacing: 0.08em;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+.gate-input:focus { border-color: var(--sunflower-deep); }
+.gate-error {
+  color: var(--bow-pink);
+  font-size: 0.85rem;
+  margin-top: 10px;
+  font-family: var(--font-caption);
+  font-weight: 600;
+}
+.gate-actions { margin-top: 18px; }
+
+/* ---------- carousel viewer ---------- */
+.carousel-wrap {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 16px 24px;
+}
+.carousel-topline {
+  font-family: var(--font-caption);
+  font-weight: 600;
+  color: var(--cocoa-soft);
+  font-size: 0.85rem;
+  margin-bottom: 14px;
+  text-align: center;
+}
+.carousel-progress {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 320px;
+}
+.dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--cream-deep);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.dot.active {
+  background: var(--sunflower);
+  transform: scale(1.3);
+}
+
+.carousel-stage {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px;
+}
+.single-card-frame {
+  width: 100%;
+  max-width: 460px;
+}
+.single-card {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 30px 26px 26px;
+}
+.single-card.in-next { animation: slideInNext 0.38s ease; }
+.single-card.in-prev { animation: slideInPrev 0.38s ease; }
+
+/* Polaroid pages: the card itself (behind the whole swipeable stack) gets
+   a real cheetah-print photo as its background instead of plain paper.
+   ============================================================
+   TO SWAP THE PHOTO: change the URL right below, in the `background-image`
+   line — replace it with a link to any other image you want (right-click
+   an image anywhere online > "Copy image address", paste it in here).
+   The dark gradient layered in front of it is just there so the white
+   time/title text on top stays readable — keep it (or lighten/darken the
+   0.78/0.85 opacity numbers) however you like.
+   ============================================================ */
+.single-card-cheetah {
+  background-image:
+    linear-gradient(180deg, rgba(21, 16, 12, 0.78), rgba(21, 16, 12, 0.85)),
+    url("./assets/download.jpeg");
+  background-size: cover;
+  background-position: center;
+}
+
+@keyframes slideInNext {
+  from { opacity: 0; transform: translateX(36px) rotateY(-6deg); }
+  to   { opacity: 1; transform: translateX(0) rotateY(0); }
+}
+@keyframes slideInPrev {
+  from { opacity: 0; transform: translateX(-36px) rotateY(6deg); }
+  to   { opacity: 1; transform: translateX(0) rotateY(0); }
+}
+
+.badge-row {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+/* Sits clipped onto the top edge of the card itself (not the icon badge),
+   centered, above everything else in the card including the constellation
+   sky — a bow "topping" the card rather than crowding the center. */
+.card-top-bow {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.25));
+}
+.icon-badge {
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: badgePop 0.4s ease;
+}
+@keyframes badgePop {
+  0% { transform: scale(0.6); opacity: 0; }
+  70% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+.tag-time {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: var(--gadget-blue);
+  text-align: center;
+  margin-bottom: 2px;
+}
+.tag-location {
+  text-align: center;
+  font-family: var(--font-caption);
+  font-weight: 600;
+  color: var(--stem-green);
+  font-size: 0.85rem;
+  margin-bottom: 14px;
+}
+.tag-title {
+  text-align: center;
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 8vw, 2.8rem);
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  margin: 2px auto 6px;
+  max-width: 320px;
+  background: linear-gradient(180deg, #FFF3D2 0%, var(--sunflower) 55%, var(--sunflower-deep) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 4px 22px rgba(255, 197, 61, 0.32);
+  text-wrap: balance;
+}
+.tag-title-flourish {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: -2px 0 14px;
+  opacity: 0.85;
+}
+.tag-title-flourish span {
+  color: var(--bow-pink);
+  font-size: 0.7rem;
+  transform: translateY(-1px);
+}
+.tag-title-flourish span:nth-child(2) { color: var(--sunflower); font-size: 0.9rem; transform: translateY(-3px); }
+.tag-title-flourish span:nth-child(3) { color: var(--gadget-blue); font-size: 0.7rem; }
+.tag-mood {
+  text-align: center;
+  font-family: var(--font-caption);
+  color: var(--bow-pink);
+  font-size: 0.85rem;
+  margin-bottom: 16px;
+}
+.single-card-body { text-align: left; }
+.tag-desc { text-align: left; }
+.tag-bullets { margin: 14px 0 0; padding-left: 22px; }
+.tag-bullets li { margin-bottom: 6px; }
+
+.nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin-top: 22px;
+}
+.nav-btn {
+  width: 54px; height: 54px;
+  border-radius: 50%;
+  border: none;
+  background: var(--paper-raised);
+  color: var(--cocoa);
+  font-size: 1.6rem;
+  cursor: pointer;
+  box-shadow: 0 6px 0 rgba(0,0,0,0.4), inset 0 2px 2px rgba(255,255,255,0.06);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.nav-btn:active { transform: translateY(3px); box-shadow: 0 3px 0 rgba(0,0,0,0.4); }
+.nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.nav-btn-primary {
+  background: var(--sunflower);
+  color: #2a1e0a;
+  box-shadow: 0 6px 0 var(--sunflower-deep), inset 0 2px 2px rgba(255,255,255,0.35);
+}
+.nav-count {
+  font-family: var(--font-caption);
+  font-weight: 600;
+  color: var(--cocoa-soft);
+  font-size: 0.85rem;
+  min-width: 54px;
+  text-align: center;
+}
+.nav-end {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--sunflower);
+  font-size: 0.95rem;
+}
+.swipe-hint {
+  font-family: var(--font-caption);
+  color: var(--cocoa-soft);
+  opacity: 0.6;
+  font-size: 0.72rem;
+  margin-top: 14px;
+  text-align: center;
+}
+
+/* ---------- photo templates ---------- */
+.photo-single { border-radius: var(--radius-md); overflow: hidden; width: 100%; }
+.photo-single img { width: 100%; display: block; object-fit: cover; max-height: 55vh; }
+.photo-masonry { display: flex; gap: 10px; align-items: flex-start; }
+.photo-masonry-col { display: flex; flex-direction: column; gap: 10px; flex: 1 1 0; min-width: 0; }
+.photo-masonry img { width: 100%; display: block; border-radius: 14px; }
+
+/* ---------- video templates ---------- */
+.video-single { border-radius: var(--radius-md); overflow: hidden; width: 100%; background: black; }
+.video-slideshow-main { position: relative; border-radius: var(--radius-md); overflow: hidden; background: black; }
+.slideshow-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  background: rgba(255,255,255,0.85); border: none;
+  width: 38px; height: 38px; border-radius: 50%;
+  font-size: 1.1rem; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.slideshow-arrow.left { left: 10px; }
+.slideshow-arrow.right { right: 10px; }
+
+.highlight-strip { display: flex; gap: 14px; overflow-x: auto; padding: 16px 4px 4px; }
+.highlight-item { flex: 0 0 auto; width: 62px; text-align: center; cursor: pointer; background: none; border: none; }
+.highlight-thumb {
+  width: 58px; height: 58px; border-radius: 50%;
+  border: 3px solid var(--cream-deep); overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; margin: 0 auto 6px; background: black;
+}
+.highlight-thumb.active { border-color: var(--sunflower-deep); }
+.highlight-play {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-size: 1.1rem; background: rgba(0,0,0,0.2);
+}
+.highlight-label { font-family: var(--font-caption); font-size: 0.68rem; color: var(--cocoa-soft); }
+
+/* ---------- polaroid template ---------- */
+.polaroid-stage { display: flex; flex-direction: column; align-items: center; padding: 6px 0 4px; }
+.polaroid-stack { position: relative; width: 100%; max-width: 280px; aspect-ratio: 4 / 5; touch-action: pan-y; }
+.polaroid-card {
+  position: absolute; inset: 0;
+  background: #FBF6EC;
+  border-radius: 6px;
+  padding: 14px 14px 32px;
+  box-shadow: 0 18px 34px rgba(0,0,0,0.5);
+  user-select: none;
+  /* perspective has to sit on the direct parent of the element being
+     3D-rotated to have any visible effect — it was previously on
+     .polaroid-stack, two levels above .polaroid-photo (the element that
+     actually gets rotateX/rotateY from the cursor-tilt), so the tilt was
+     rendering flat/orthographic instead of with real depth. */
+  perspective: 800px;
+}
+.polaroid-front { z-index: 2; cursor: grab; }
+.polaroid-front:active { cursor: grabbing; }
+.polaroid-behind {
+  transform: scale(0.94) translateY(10px) rotate(3deg);
+  opacity: 0.55;
+  z-index: 1;
+  pointer-events: none;
+}
+.polaroid-photo {
+  position: relative;
+  width: 100%; height: 100%;
+  border-radius: 3px; overflow: hidden;
+  background: #000;
+}
+.polaroid-photo img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.polaroid-glass-caption {
+  position: absolute; left: 10px; right: 10px; bottom: 10px;
+  padding: 9px 14px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.16);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: #fff;
+  font-family: var(--font-script);
+  font-size: 1.2rem;
+  text-align: center;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+.polaroid-dots { display: flex; gap: 6px; margin-top: 16px; }
+.polaroid-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cream-deep); }
+.polaroid-dot.active { background: var(--bow-pink); transform: scale(1.3); }
+.polaroid-hint {
+  font-family: var(--font-caption); color: var(--cocoa-soft); opacity: 0.65;
+  font-size: 0.72rem; margin-top: 8px;
+}
+
+/* ---------- constellation template ---------- */
+/* Covers the entire viewport (fixed). Portaled to <body> (see
+   ConstellationTemplate.jsx) so nothing in the component tree — like
+   .carousel-stage's `perspective` or .single-card's slide animation —
+   can accidentally turn it into a small, non-fixed box. Because it's
+   portaled, it lands *after* #root in the DOM, so it needs a negative
+   z-index to still paint behind the card/badge/title chrome instead of
+   on top of it. */
+.constellation-fullscreen-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(120% 90% at 50% -10%, #241B3D 0%, #140F26 45%, #0A0714 100%);
+}
+/* The tappable stars can't live in the same layer as the background
+   above: `.app-content` sets z-index: 1, which always wins over a
+   negative z-index background regardless of DOM order, so taps on the
+   (transparent, but still "in front") app wrapper would swallow the
+   click before it ever reached a star. This layer sits above
+   `.app-content` instead, but ignores pointer events itself — only the
+   individual `.memory-star` buttons opt back in — so empty space still
+   passes taps/swipes through to the card, nav row, etc. underneath. */
+.constellation-star-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+}
+.bg-star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.5;
+  animation-name: twinkleBg;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+@keyframes twinkleBg {
+  0%, 100% { opacity: 0.12; }
+  50% { opacity: 0.85; }
+}
+.memory-star {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: none; border: none; cursor: pointer;
+  color: var(--sunflower);
+  font-size: 1.5rem;
+  line-height: 1;
+  filter: drop-shadow(0 0 6px rgba(255,197,61,0.75)) drop-shadow(0 0 14px rgba(255,197,61,0.35));
+  animation-name: driftStar;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+  padding: 10px;
+  pointer-events: auto;
+}
+.memory-star.active { color: var(--bow-pink); filter: drop-shadow(0 0 10px rgba(255,143,179,0.85)); }
+@keyframes driftStar {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(calc(-50% + var(--drift-x)), calc(-50% - 8px)) scale(1.15); }
+}
+.memory-reveal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(10, 7, 20, 0.65);
+  animation: fadeInReveal 0.25s ease;
+  padding: 20px;
+}
+@keyframes fadeInReveal { from { opacity: 0; } to { opacity: 1; } }
+.memory-reveal-card {
+  position: relative;
+  width: 100%;
+  max-width: 260px;
+  padding: 20px 18px 16px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,0.25);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  animation: popReveal 0.28s cubic-bezier(.2,.9,.3,1.2);
+  text-align: center;
+}
+@keyframes popReveal { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.memory-reveal-photo {
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 12px;
+  background: rgba(0,0,0,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* object-fit: contain (not cover) so the whole photo is always visible,
+   never cropped — capped in height so the card stays small and the close
+   button never gets pushed out of reach or needs scrolling to find. */
+.memory-reveal-photo img { width: 100%; max-height: 38vh; object-fit: contain; display: block; }
+.memory-reveal-text { font-family: var(--font-script); font-size: 1.3rem; color: #fff; margin: 0; line-height: 1.3; }
+.memory-reveal-close {
+  position: absolute; top: 8px; right: 8px;
+  width: 28px; height: 28px; border-radius: 50%;
+  background: rgba(255,255,255,0.18); border: none; color: #fff;
+  cursor: pointer; font-size: 0.8rem;
+  display: flex; align-items: center; justify-content: center;
+}
+.constellation-hint {
+  position: absolute; bottom: 14px; left: 0; right: 0;
+  text-align: center; font-family: var(--font-caption);
+  font-size: 0.7rem; color: rgba(255,255,255,0.5);
+  pointer-events: none;
+}
+
+/* The card that normally holds the badge/time/title/mood becomes fully
+   transparent for constellation pages — the real backdrop is the fixed
+   full-screen sky above, and this just positions the text over it. */
+.single-card-sky {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+.single-card-sky .single-card-inner {
+  position: relative;
+  z-index: 1;
+  padding: 30px 26px 26px;
+}
+
+/* These sit in normal document flow, outside the card, but need an
+   explicit stacking position so they paint above the fixed sky background
+   (rather than being hidden underneath it) when a constellation page is
+   showing. Harmless no-op for every other page type. */
+.carousel-topline,
+.carousel-progress,
+.nav-row,
+.swipe-hint {
+  position: relative;
+  z-index: 2;
+}
+
+/* ---------- admin: polaroid / constellation editors ---------- */
+.polaroid-edit-list { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; }
+.polaroid-edit-item { width: 110px; }
+.polaroid-edit-item .media-thumb { width: 110px; height: 110px; margin-bottom: 6px; }
+.polaroid-edit-item input[type="text"] { font-size: 0.78rem; padding: 6px 8px; }
+.field-hint { font-family: var(--font-caption); font-size: 0.78rem; color: var(--cocoa-soft); margin-top: 10px; }
+
+.star-edit-list { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
+.star-edit-item {
+  border: 1px solid var(--border-soft); border-radius: 14px;
+  padding: 12px; background: var(--paper-raised);
+}
+.star-edit-row { display: flex; align-items: flex-start; gap: 8px; }
+.star-edit-icon { color: var(--sunflower); font-size: 1.1rem; margin-top: 8px; }
+.star-edit-row textarea {
+  flex: 1; min-height: 44px; padding: 8px 10px; border-radius: 10px;
+  border: 2px solid var(--cream-deep); background: var(--paper);
+  color: var(--cocoa); font-family: var(--font-body); font-size: 0.88rem; resize: vertical;
+}
+.star-edit-photo { margin-top: 8px; }
+.star-edit-photo .media-thumb { width: 64px; height: 64px; }
+.star-photo-add {
+  display: inline-block; padding: 6px 12px; border-radius: 999px;
+  border: 2px dashed var(--cream-deep); color: var(--cocoa-soft);
+  font-family: var(--font-caption); font-size: 0.76rem; cursor: pointer;
+}
+
+/* ---------- admin ---------- */
+.admin-wrap { max-width: 780px; margin: 0 auto; padding: 36px 20px 90px; }
+.admin-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 26px; flex-wrap: wrap; gap: 12px; }
+.admin-list-item {
+  background: var(--paper); border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md); box-shadow: var(--shadow-card);
+  padding: 16px 18px; margin-bottom: 14px;
+  display: flex; align-items: center; gap: 14px;
+}
+.admin-list-item .grow { flex: 1; min-width: 0; }
+.admin-list-item h3 { font-size: 1rem; margin: 0 0 2px; }
+.admin-list-item .meta { font-family: var(--font-caption); font-size: 0.78rem; color: var(--cocoa-soft); }
+.admin-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.editor-card {
+  background: var(--paper); border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-card);
+  padding: 26px; margin-bottom: 24px;
+}
+.field { margin-bottom: 16px; }
+.field label {
+  display: block; font-family: var(--font-caption); font-weight: 600;
+  font-size: 0.8rem; color: var(--cocoa-soft); margin-bottom: 6px;
+}
+.field input[type="text"],
+.field input[type="time"],
+.field textarea,
+.field select {
+  width: 100%; padding: 10px 14px; border-radius: 12px;
+  border: 2px solid var(--cream-deep); background: var(--paper-raised);
+  color: var(--cocoa); font-size: 0.95rem; outline: none; font-family: var(--font-body);
+}
+.field textarea { resize: vertical; min-height: 70px; }
+.template-picker { display: flex; gap: 10px; flex-wrap: wrap; }
+.template-chip {
+  padding: 8px 16px; border-radius: 999px; border: 2px solid var(--cream-deep);
+  background: var(--paper-raised); color: var(--cocoa);
+  cursor: pointer; font-family: var(--font-caption); font-weight: 600; font-size: 0.82rem;
+}
+.template-chip.active { background: var(--sunflower); border-color: var(--sunflower-deep); color: #2a1e0a; }
+.media-thumb-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.media-thumb { width: 70px; height: 70px; border-radius: 10px; overflow: hidden; position: relative; background: black; }
+.media-thumb img, .media-thumb video { width: 100%; height: 100%; object-fit: cover; }
+.media-thumb .remove-x {
+  position: absolute; top: 2px; right: 2px; background: rgba(0,0,0,0.6); color: white;
+  width: 18px; height: 18px; border-radius: 50%; border: none; font-size: 0.7rem; cursor: pointer; line-height: 1;
+}
+.uploading-note { font-family: var(--font-caption); font-size: 0.8rem; color: var(--gadget-blue); margin-top: 8px; }
+.empty-note {
+  text-align: center; color: var(--cocoa-soft); font-family: var(--font-caption);
+  padding: 40px 20px; max-width: 420px; margin: 20vh auto;
+}
+
+/* ---------- ambient particles + layout wrappers ---------- */
+.particle-field { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; display: block; }
+.ambient-particles { position: fixed; inset: 0; z-index: 0; opacity: 0.55; pointer-events: none; }
+.app-content { position: relative; z-index: 1; }
+
+.masonry-particle-wrap { position: relative; }
+.photo-masonry { position: relative; z-index: 1; align-items: flex-start; }
+
+.floating-dots { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.floating-dot {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.15;
+  animation-name: floatDot;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+@keyframes floatDot {
+  0%   { transform: translateY(0) translateX(0); opacity: 0.15; }
+  50%  { transform: translateY(-18px) translateX(6px); opacity: 0.6; }
+  100% { transform: translateY(0) translateX(0); opacity: 0.15; }
+}
+
+/* ---------- click-burst effect (spawned in JS, styled here) ---------- */
+.burst-container {
+  position: fixed;
+  width: 0; height: 0;
+  pointer-events: none;
+  z-index: 9999;
+}
+.burst-particle {
+  position: absolute;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  left: 0; top: 0;
+  opacity: 1;
+  animation: burstFly 0.6s ease-out forwards;
+}
+@keyframes burstFly {
+  to { transform: translate(var(--dx), var(--dy)) scale(0.3); opacity: 0; }
+}
+
+/* ---------- extra motion / idle animations ---------- */
+.sunflower-spin { display: inline-block; animation: slowSpin 18s linear infinite; }
+@keyframes slowSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+.icon-badge { animation: badgePop 0.4s ease, floatY 3s ease-in-out 0.4s infinite; }
+@keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+/* Base position uses `transform: translateX(-50%)` to center the bow, so
+   the sway keyframes re-include that translate on every step — otherwise
+   the animation's own `transform` would overwrite it and the bow would
+   snap out of its centered spot every time it swayed. */
+.card-top-bow { animation: swayRotateCentered 3.4s ease-in-out infinite; transform-origin: top center; }
+@keyframes swayRotateCentered {
+  0%, 100% { transform: translateX(-50%) rotate(-6deg); }
+  50%      { transform: translateX(-50%) rotate(6deg); }
+}
+
+.nav-btn-primary { animation: glowPulse 2.2s ease-in-out infinite; }
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 6px 0 var(--sunflower-deep), inset 0 2px 2px rgba(255,255,255,0.35), 0 0 0 rgba(255,197,61,0); }
+  50%      { box-shadow: 0 6px 0 var(--sunflower-deep), inset 0 2px 2px rgba(255,255,255,0.35), 0 0 18px rgba(255,197,61,0.55); }
+}
+
+.admin-list-item { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.admin-list-item:hover { transform: translateY(-2px); }
+.template-chip { transition: transform 0.15s ease; }
+.template-chip:hover { transform: translateY(-2px) scale(1.03); }
+.nav-btn:hover:not(:disabled) { transform: translateY(-2px); }
+.dot { cursor: default; }
+
+/* ---------- countdown (gate page) ---------- */
+.countdown-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.countdown-unit {
+  background: var(--paper-raised);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 10px 4px;
+  width: 56px;
+}
+.countdown-num {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.3rem;
+  color: var(--sunflower);
+}
+.countdown-label {
+  font-family: var(--font-caption);
+  font-size: 0.65rem;
+  color: var(--cocoa-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.countdown-today {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--bow-pink);
+  margin-bottom: 22px;
+  font-size: 1.05rem;
+}
