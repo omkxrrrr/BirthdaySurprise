@@ -17,7 +17,7 @@ export default function Countdown({ targetDate }) {
   if (!targetDate) return null
 
   if (remaining.total <= 0) {
-    return <div className="countdown-today">today's the day 🎉</div>
+    return <div className="countdown-today">Belated Happiest Birthday! 🎉</div>
   }
 
   return (
