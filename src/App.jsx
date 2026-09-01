@@ -20,7 +20,7 @@ function DateGateRoute() {
       correctValue={VIEWER_PASSWORD}
       title="a little something for you"
       subtitle="enter the date that matters most 🎂"
-      placeholder="DDMMYYYY"
+      placeholder="DDMMYY"
       onUnlock={() => navigate('/viewer', { replace: true })}
       extra={<Countdown targetDate={EVENT_DATE} />}
     />

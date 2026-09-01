@@ -83,7 +83,7 @@ export default function Viewer() {
   if (pages === null) {
     return (
       <div className="carousel-wrap">
-        <div className="empty-note">loading the plan…</div>
+        <div className="empty-note">loading the Surprise...</div>
       </div>
     )
   }
@@ -91,7 +91,7 @@ export default function Viewer() {
   if (count === 0) {
     return (
       <div className="carousel-wrap">
-        <div className="empty-note">nothing's been added to the plan yet — check back soon!</div>
+        <div className="empty-note">the Surprise is yet to be revealed — check back soon!</div>
       </div>
     )
   }
@@ -102,7 +102,7 @@ export default function Viewer() {
 
   return (
     <div className="carousel-wrap" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-      <div className="carousel-topline">your day, planned with love 🌻</div>
+      <div className="carousel-topline">Surprise made with love, just for you 🌻</div>
 
       <div className="carousel-progress">
         {pages.map((_, i) => (
@@ -153,7 +153,7 @@ export default function Viewer() {
         {index < count - 1 ? (
           <button className="nav-btn nav-btn-primary" onClick={goNext} aria-label="Next">›</button>
         ) : (
-          <div className="nav-end">that's the whole day 💛</div>
+          <div className="nav-end">that's the end 💛</div>
         )}
       </div>
       <div className="swipe-hint">swipe, use ← → , or tap next</div>
